@@ -8,6 +8,14 @@
 
 Em vez de controlar unidades manualmente durante a luta, o jogador atua como estrategista e programador: cria árvores de decisão, define prioridades de ataque, recuo, proteção de aliados e produção de tropas, inicia a simulação e observa como seu exército se comporta diante de diferentes oponentes e mapas.
 
+## Capturas de Tela
+
+<img width="979" height="653" alt="Captura de tela 1 de Batalha de Autômatos" src="https://github.com/user-attachments/assets/09e278ed-d197-4ab6-be2d-f8a705c07254" />
+
+<img width="1296" height="694" alt="Captura de tela 2 de Batalha de Autômatos" src="https://github.com/user-attachments/assets/b38f6076-af20-4634-9400-f42904d78487" />
+
+<img width="1317" height="694" alt="Captura de tela 3 de Batalha de Autômatos" src="https://github.com/user-attachments/assets/289956a4-945e-4ab6-be2d-f8a705c07254" />
+
 ---
 
 ## Como Funcionam a Jogabilidade e a Programação
