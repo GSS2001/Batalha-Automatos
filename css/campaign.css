@@ -1,0 +1,25 @@
+/* CAMPANHA: painel "Objetivos da missão" sobre a arena (discreto, minimizável, responsivo) */
+#over{z-index:3}
+#objPanel{position:absolute;top:8px;left:8px;z-index:2;width:min(300px,46%);max-height:calc(100% - 16px);overflow:auto;padding:6px 10px;font-size:12px;line-height:1.35;background:#0c1224d9;border:1px solid var(--bd);border-radius:10px;backdrop-filter:blur(3px)}
+#objPanel .oph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#objPanel .oph b{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu)}
+#objPanel .oph button{padding:0 7px;line-height:20px;min-width:24px}
+#objPanel .opm{margin-top:6px;padding-top:6px;border-top:1px solid #ffffff12}
+#objPanel .opt{font-weight:700;color:var(--blue)}
+#objPanel .opd{color:var(--mu);margin:2px 0 4px}
+#objPanel ul{list-style:none;margin:4px 0;padding:0}
+#objPanel li{display:flex;gap:6px;align-items:flex-start;padding:1px 0}
+#objPanel li i{font-style:normal;width:16px;flex:none}
+#objPanel li.done{color:#7ee2a0;text-decoration:line-through;text-decoration-color:#7ee2a066}
+#objPanel li.active i{color:#f2c94c}
+#objPanel li.pending{color:var(--mu)}
+#objPanel small{color:var(--mu)}
+#objPanel .opb{height:5px;background:#0a0e18;border-radius:3px;overflow:hidden}
+#objPanel .opb i{display:block;height:100%;background:#4cd37b;transition:width .25s}
+#objPanel .opc{margin-top:3px;color:var(--mu);font-size:11px}
+#objPanel .opn{margin-top:6px;padding:3px 7px;border-radius:6px;background:#1e2640;border:1px solid var(--bd)}
+#objPanel .opn.ok{border-color:#2f8f57;background:#16301f}#objPanel .opn.warn{border-color:#9a7b25;background:#33290f}
+#objPanel.min{width:auto;max-width:min(260px,60%)}
+#objPanel.min .opm{margin-top:3px;padding-top:0;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){#objPanel{width:calc(100% - 16px);max-height:48%;font-size:11.5px}#objPanel.min{width:auto;max-width:calc(100% - 16px)}}
+#objPanel .ops{margin-top:4px;color:#ffc83d;letter-spacing:2px;font-weight:700}#objPanel .ops small{color:var(--mu);letter-spacing:0;font-weight:400}#objPanel .ops span{color:#4a5578}

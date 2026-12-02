@@ -1,0 +1,77 @@
+Licença de Código-Fonte Disponível Não Comercial — Batalha de Autômatos
+Versão 1.0 (2026)
+
+Copyright (c) 2026 GSS2001 (https://github.com/GSS2001)
+Todos os direitos não expressamente concedidos nesta licença permanecem reservados ao Titular.
+
+Nota sobre escolha de licença:
+Licenças tradicionais permissivas ou copyleft amplas (como MIT, Apache-2.0, BSD e GPL)
+permitem exploração e revenda comercial irrestrita por terceiros. Como o objetivo deste
+projeto é manter o código acessível para estudo, execução e modificação sem liberar
+revenda ou uso comercial irrestrito, esta obra adota termos não comerciais próprios.
+
+--------------------------------------------------------------------------------
+1. DEFINIÇÕES
+--------------------------------------------------------------------------------
+- "Software": o jogo "Batalha de Autômatos", incluindo código-fonte, fluxogramas
+  padrão, níveis, modos, ativos visuais (Canvas/SVG), arquivos de configuração
+  e documentação disponibilizados neste repositório.
+- "Titular": o autor original e detentor dos direitos autorais do Software.
+- "Fim Não Comercial": uso pessoal, de lazer, estudo, ensino, pesquisa acadêmica
+  ou compartilhamento gratuito sem finalidade lucrativa, direta ou indireta.
+
+--------------------------------------------------------------------------------
+2. PERMISSÕES CONCEDIDAS (USO NÃO COMERCIAL)
+--------------------------------------------------------------------------------
+Sujeito ao cumprimento integral desta licença e do documento COPYRIGHT.md, é
+concedida a qualquer pessoa permissão gratuita, mundial e não exclusiva para:
+a) Baixar, copiar e armazenar o Software;
+b) Estudar, inspecionar e analisar o código-fonte e os recursos do projeto;
+c) Executar o Software para fins pessoais ou educacionais;
+d) Modificar e adaptar o Software para criar versões modificadas ou derivações
+   exclusivamente para Fins Não Comerciais.
+
+--------------------------------------------------------------------------------
+3. RESTRIÇÕES DE USO COMERCIAL E REVENDA
+--------------------------------------------------------------------------------
+Esta licença NÃO concede autorização para:
+a) Vender, revender, alugar, licenciar mediante pagamento ou distribuir o
+   Software (original ou modificado) com finalidade comercial;
+b) Explorar comercialmente o Software em plataformas pagas, lojas de aplicativos,
+   pacotes comerciais, serviços de assinatura, portais monetizados por anúncios
+   ou qualquer atividade empresarial/lucrativa sem autorização prévia e por
+   escrito do Titular;
+c) Remover, ocultar ou alterar avisos de autoria, COPYRIGHT.md ou esta LICENSE.
+
+Qualquer uso comercial depende de acordo ou licença comercial específica obtida
+diretamente com o Titular.
+
+--------------------------------------------------------------------------------
+4. CONDIÇÕES PARA REDISTRIBUIÇÃO E VERSÕES MODIFICADAS
+--------------------------------------------------------------------------------
+Você pode redistribuir cópias fiéis ou versões modificadas do Software apenas de
+forma gratuita e não comercial, desde que cumpra todas as regras abaixo:
+a) Inclua uma cópia integral deste arquivo LICENSE e de COPYRIGHT.md;
+b) Mantenha intactos todos os créditos de autoria original e avisos de direitos
+   autorais presentes nos arquivos;
+c) Em versões modificadas, identifique de forma visível que o projeto foi alterado
+   em relação à obra original, informando quem realizou as modificações e a data
+   ou resumo das mudanças;
+d) Não utilize o nome do jogo original como endosso oficial da versão modificada
+   sem autorização prévia do Titular, nem apresente a versão derivada como sendo
+   a versão oficial original;
+e) Redistribua eventuais modificações sob esta mesma restrição não comercial
+   (sem conceder direitos comerciais que você não recebeu).
+
+--------------------------------------------------------------------------------
+5. LIMITES PRÁTICOS E ISENÇÃO DE GARANTIAS
+--------------------------------------------------------------------------------
+O Software é fornecido "COMO ESTÁ" ("AS IS"), sem garantias expressas ou
+implícitas de adequação, disponibilidade contínua ou ausência de falhas. Em
+nenhuma hipótese o Titular será responsável por danos diretos ou indiretos
+decorrentes do uso ou da impossibilidade de uso do Software.
+
+Observação de transparência: esta licença formaliza os direitos autorais e as
+regras jurídicas aplicáveis à obra publicada em código aberto/disponível, mas
+nenhuma documentação jurídica garante proteção técnica absoluta contra cópias
+ou usos indevidos por terceiros fora das vias legais cabíveis.

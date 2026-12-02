@@ -1,0 +1,368 @@
+{
+ "format": "batalha-automatos.content",
+ "formatVersion": 1,
+ "levels": [
+  {
+   "id": "lv-campanha-exemplo",
+   "rev": 1,
+   "name": "Campanha de exemplo",
+   "description": "Fluxograma de três missões encadeadas (exemplo do desenvolvedor).",
+   "difficulty": 2,
+   "map": {
+    "obstacles": [
+     [
+      22,
+      3,
+      4,
+      6
+     ],
+     [
+      22,
+      15,
+      4,
+      6
+     ],
+     [
+      12,
+      9,
+      2,
+      6
+     ],
+     [
+      34,
+      9,
+      2,
+      6
+     ]
+    ],
+    "towers": {
+     "player": {
+      "x": 3.5,
+      "y": 12
+     },
+     "enemy": {
+      "x": 44.5,
+      "y": 12
+     }
+    }
+   },
+   "campaign": {
+    "enabled": true,
+    "start": "n1",
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "action",
+      "type": "tower_set",
+      "name": "Desativar produção inimiga",
+      "x": 0,
+      "y": 0,
+      "cfg": {
+       "team": "enemy",
+       "what": "production",
+       "op": "disable",
+       "times": 1
+      },
+      "next": {
+       "out": "n2"
+      }
+     },
+     {
+      "id": "n2",
+      "kind": "mission",
+      "type": "mission",
+      "name": "Missão 1",
+      "x": 0,
+      "y": 130,
+      "cfg": {
+       "title": "Missão 1 — Leve o robô até a torre inimiga",
+       "description": "Avance com os seus robôs até a base inimiga.",
+       "order": "ordered",
+       "optional": false,
+       "repeat": false,
+       "successMsg": "",
+       "objectives": [
+        {
+         "id": "o1",
+         "text": "Leve o robô até a torre inimiga",
+         "optional": false,
+         "cond": {
+          "combine": "all",
+          "items": [
+           {
+            "type": "at_pos",
+            "team": "player",
+            "cls": "any",
+            "where": "tower_enemy",
+            "x": 24,
+            "y": 12,
+            "radius": 6,
+            "count": 1
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "next": {
+       "out": "n3"
+      }
+     },
+     {
+      "id": "n3",
+      "kind": "check",
+      "type": "check",
+      "name": "Robô chegou à torre?",
+      "x": 0,
+      "y": 260,
+      "cfg": {
+       "cond": {
+        "combine": "all",
+        "items": [
+         {
+          "type": "at_pos",
+          "team": "player",
+          "cls": "any",
+          "where": "tower_enemy",
+          "x": 24,
+          "y": 12,
+          "radius": 6,
+          "count": 1
+         }
+        ]
+       },
+       "onFalse": "wait",
+       "timeout": null
+      },
+      "next": {
+       "yes": "n4",
+       "no": null
+      }
+     },
+     {
+      "id": "n4",
+      "kind": "mission",
+      "type": "mission",
+      "name": "Missão 2",
+      "x": 0,
+      "y": 390,
+      "cfg": {
+       "title": "Missão 2 — Ataque e destrua a torre",
+       "description": "Ataque a torre inimiga até destruí-la.",
+       "order": "ordered",
+       "optional": false,
+       "repeat": false,
+       "successMsg": "",
+       "objectives": [
+        {
+         "id": "o1",
+         "text": "Ataque a torre inimiga",
+         "optional": false,
+         "cond": {
+          "combine": "all",
+          "items": [
+           {
+            "type": "attacked_tower",
+            "team": "player",
+            "cls": "any",
+            "towerTeam": "enemy",
+            "count": 1,
+            "scope": "since"
+           }
+          ]
+         }
+        },
+        {
+         "id": "o2",
+         "text": "Destrua a torre inimiga",
+         "optional": false,
+         "cond": {
+          "combine": "all",
+          "items": [
+           {
+            "type": "tower_destroyed",
+            "towerTeam": "enemy"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "next": {
+       "out": "n5"
+      }
+     },
+     {
+      "id": "n5",
+      "kind": "check",
+      "type": "check",
+      "name": "Torre inimiga destruída?",
+      "x": 0,
+      "y": 520,
+      "cfg": {
+       "cond": {
+        "combine": "all",
+        "items": [
+         {
+          "type": "tower_destroyed",
+          "towerTeam": "enemy"
+         }
+        ]
+       },
+       "onFalse": "wait",
+       "timeout": null
+      },
+      "next": {
+       "yes": "n6",
+       "no": null
+      }
+     },
+     {
+      "id": "n6",
+      "kind": "action",
+      "type": "spawn",
+      "name": "Gerar um inimigo",
+      "x": 0,
+      "y": 650,
+      "cfg": {
+       "team": "enemy",
+       "cls": "sword",
+       "variant": null,
+       "count": 1,
+       "times": 1,
+       "pos": {
+        "mode": "tower",
+        "x": 24,
+        "y": 12,
+        "spread": 2
+       }
+      },
+      "next": {
+       "out": "n7"
+      }
+     },
+     {
+      "id": "n7",
+      "kind": "mission",
+      "type": "mission",
+      "name": "Missão 3",
+      "x": 0,
+      "y": 780,
+      "cfg": {
+       "title": "Missão 3 — Recue até a base e fuja",
+       "description": "Um inimigo surgiu. Volte para a base.",
+       "order": "ordered",
+       "optional": false,
+       "repeat": false,
+       "successMsg": "",
+       "objectives": [
+        {
+         "id": "o1",
+         "text": "Volte para a base",
+         "optional": false,
+         "cond": {
+          "combine": "all",
+          "items": [
+           {
+            "type": "at_base",
+            "team": "player",
+            "cls": "any",
+            "count": 1
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "next": {
+       "out": "n8"
+      }
+     },
+     {
+      "id": "n8",
+      "kind": "check",
+      "type": "check",
+      "name": "Robô chegou à base?",
+      "x": 0,
+      "y": 910,
+      "cfg": {
+       "cond": {
+        "combine": "all",
+        "items": [
+         {
+          "type": "at_base",
+          "team": "player",
+          "cls": "any",
+          "count": 1
+         }
+        ]
+       },
+       "onFalse": "wait",
+       "timeout": null
+      },
+      "next": {
+       "yes": "n9",
+       "no": null
+      }
+     },
+     {
+      "id": "n9",
+      "kind": "check",
+      "type": "check",
+      "name": "Inimigo eliminado ou fuga concluída?",
+      "x": 0,
+      "y": 1040,
+      "cfg": {
+       "cond": {
+        "combine": "any",
+        "items": [
+         {
+          "type": "enemy_eliminated",
+          "team": "enemy",
+          "cls": "any",
+          "count": 1,
+          "scope": "since"
+         },
+         {
+          "type": "time_reached",
+          "seconds": 20,
+          "relative": true
+         }
+        ]
+       },
+       "onFalse": "wait",
+       "timeout": null
+      },
+      "next": {
+       "yes": "n10",
+       "no": null
+      }
+     },
+     {
+      "id": "n10",
+      "kind": "progress",
+      "type": "finish",
+      "name": "Concluir nível",
+      "x": 0,
+      "y": 1170,
+      "cfg": {
+       "message": "Campanha concluída!",
+       "requireAll": true
+      },
+      "next": {}
+     }
+    ],
+    "towerEnds": false,
+    "persist": {
+     "death": "keep",
+     "restart": "keep",
+     "exit": "keep"
+    },
+    "messages": {
+     "success": "",
+     "failure": ""
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+/* BASE: variáveis, cabeçalho, abas, botões, aviso (toast) */
+:root{--bg:#0e1320;--p:#171d2e;--p2:#1e2640;--bd:#2b3556;--tx:#d9e1f7;--mu:#8a96b8;--blue:#4aa3ff;--red:#ff5a6a;
+--c-flow:#8b93ff;--c-combat:#ff8a5b;--c-perc:#3ecf9a;--c-cond:#f2c94c;--c-prod:#c77dff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--tx);font:13px/1.35 system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:var(--tx);background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:4px 8px}
+button{cursor:pointer}button:hover{border-color:var(--blue)}
+button.pri{background:#2563c9;border-color:#3b82f6}
+header{height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--p);border-bottom:1px solid var(--bd)}
+header h1{font-size:15px;margin:0 14px 0 0;letter-spacing:.5px}
+.tab{padding:6px 14px}.tab.on{background:#2563c9;border-color:#3b82f6}
+main{position:absolute;top:44px;left:0;right:0;bottom:0}
+section{position:absolute;inset:0;display:none}section.on{display:flex}
+#toast{position:fixed;left:0;top:0;z-index:8950;pointer-events:none;background:#222c4a;border:1px solid var(--blue);padding:8px 16px;border-radius:8px;display:none;max-width:calc(100vw - 24px);overflow-wrap:anywhere}
+#toast.bad{border-color:var(--red);background:#3a1a22}
+/* Pontos de encaixe do Modo Desenvolvedor: não ocupam espaço no layout */
+[data-dev-slot]{display:contents}
+
+/* ===== Visual moderno: tokens, botões, cabeçalho rolável (altura fixa de 44px: o Modo Desenvolvedor depende dela) ===== */
+:root{--r:8px;--green:#1f9d57;--green-b:#2fd37a;--stop:#d03a4a;--stop-b:#ff6b7a}
+button,select,input{transition:background .15s,border-color .15s,box-shadow .15s}
+button:hover:not(:disabled){background:#27325a;border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+button.pri:hover:not(:disabled){background:#2f72dc}
+header{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;gap:8px}
+header h1{flex:none;white-space:nowrap;display:flex;align-items:center;gap:6px}
+header .tab,header .devbadge,header .devstop{flex:none;white-space:nowrap}
+header .grow{flex:1 0 0}
+.tab{border-radius:999px;background:transparent;border-color:transparent;color:var(--mu)}
+.tab:hover:not(:disabled){color:var(--tx)}.tab.on{background:#2563c9;border-color:#3b82f6;color:#fff}
+/* Botão único Iniciar/Pausar (Arena e Editor) */
+.runbtn{min-width:128px;padding:7px 20px;border-radius:999px;font-weight:700;color:#fff;box-shadow:0 2px 8px #0006}
+.runbtn.go{background:var(--green);border-color:var(--green-b)}.runbtn.go:hover:not(:disabled){background:#25b366;border-color:var(--green-b)}
+.runbtn.stop{background:var(--stop);border-color:var(--stop-b)}.runbtn.stop:hover:not(:disabled){background:#e0485a;border-color:var(--stop-b)}
+.navtog{display:none}
+@media (max-width:700px){header h1 .tt{display:none}header{padding:0 8px}}
+
+/* Barras dinâmicas do navegador móvel: 100dvh evita que o rodapé fique atrás delas */
+@supports (height:100dvh){html,body{height:100dvh}}

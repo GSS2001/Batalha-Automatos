@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Batalha de Autômatos</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/arena.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/levelmenu.css">
+<link rel="stylesheet" href="css/campaign.css">
+<link rel="stylesheet" href="css/modern.css">
+<link rel="stylesheet" href="css/camera.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/uimarks.css">
+<link rel="stylesheet" href="css/msgpos.css">
+</head>
+<body>
+<header>
+  <h1 id="logoHome" title="Central de Comando"><span class="ic">⚙</span> <span class="tt">Batalha de Autômatos</span></h1>
+  <button class="tab" id="tabHome" data-ico="home">Central</button>
+  <button class="tab" id="tabLevelMenu" style="display:none" data-ico="list">Níveis</button><button class="tab on" id="tabArena" data-ico="swords">Arena</button>
+  <button class="tab" id="tabEditor" data-ico="flow">Editor de Programação</button><span data-dev-slot="header"></span>
+  <span class="grow"></span>
+  <button class="hbtn" id="btnMsgPos" data-ico="chat" title="Posição das mensagens">Mensagens</button>
+</header>
+<main>
+<section id="home"><div id="hmWrap"></div></section>
+<section id="lvmenu"><div id="lvmHead"><button id="lvmBack" data-ico="home" title="Voltar à Central de Comando">Central</button><h2>Selecione um nível</h2><label id="lvmModeBox" style="display:none">Modo <select id="lvmMode"></select></label><div id="lvmInfo"></div><span class="lvmBtns"><button class="pri" id="lvmContinue">▶ Continuar</button><button id="lvmFree">Partida livre</button><button id="lvmReset">Apagar progresso</button></span></div><div id="lvmGrid"></div></section>
+  <section id="arena" class="on">
+  <div id="arenaMain">
+    <div id="hud">
+      <div class="tcard blue"><b class="tt1" data-ico="tower">Torre Aliada</b><div class="bar"><i id="hp-player"></i></div><span id="hpt-player"></span> · Recursos <b id="res-player"></b><br><small id="st-player" style="color:var(--mu)"></small><div class="cnts" id="cnt-player"></div></div>
+      <div class="mid"><b id="clock">0:00</b><button class="runbtn go" id="btnRun">▶ Iniciar</button><span id="lvname"></span><span id="state">Não iniciada</span></div>
+      <div class="tcard red"><b class="tt1" data-ico="tower">Torre Inimiga</b><div class="bar"><i id="hp-enemy"></i></div><span id="hpt-enemy"></span> · Recursos <b id="res-enemy"></b><br><small id="st-enemy" style="color:var(--mu)"></small><div class="cnts" id="cnt-enemy"></div></div>
+    </div>
+    <div id="alerts"></div>
+    <div id="cvwrap"><canvas id="cv" width="960" height="480"></canvas>
+      <div id="objPanel" style="display:none"></div>
+      <div id="over"><span id="overTxt"></span><button class="pri" id="btnAgain">Jogar novamente</button><button class="pri" id="btnNext" style="display:none">Próximo nível ▶</button><button id="btnMenu" style="display:none">☰ Menu de níveis</button></div></div>
+    <div class="ctl">
+      <span id="spds" title="Velocidade da simulação"><button class="spd" data-s="0.25">0,25x</button><button class="spd" data-s="0.5">0,5x</button><button class="spd" data-s="0.75">0,75x</button><button class="spd" data-s="1">1x</button><button class="spd" data-s="1.5">1,5x</button><button class="spd" data-s="2">2x</button><button class="spd" data-s="3">3x</button></span>
+      <button id="btnRestart">↺ Reiniciar nível</button><button id="btnSide" class="navtog" data-ico="panel" title="Inspetor, produção e eventos">Painel</button>
+      <span data-dev-slot="controls"></span>
+      <label><input type="checkbox" id="snd"> Som</label>
+    </div>
+  </div>
+  <div id="side">
+    <div class="box" id="prodBox" style="display:none"><h3>Produção da Torre</h3><div id="prodList"></div><small id="prodNote" style="color:var(--mu)"></small></div>
+    <div data-dev-slot="side-top"></div>
+    <div class="box"><h3>Inspetor</h3><div id="insp" class="ins"><span>—</span><span>Nenhuma unidade selecionada</span></div></div>
+    <div data-dev-slot="side-bottom"></div>
+    <div class="box"><h3>Eventos</h3><div id="log"></div></div>
+  </div>
+</section>
+<div data-dev-slot="main"></div>
+<section id="editor">
+  <div id="edLibBar" style="display:none">
+    <span class="elb-tag">BIBLIOTECA DE IAs</span>
+    <span id="edLibTitle" class="sr-only" hidden></span>
+    <select id="edLibKey" aria-label="Classe ou torre na biblioteca" title="Trocar classe/torre em edição"></select>
+    <select id="edLibLv" aria-label="Nível de inteligência na biblioteca" title="Trocar nível de inteligência (1 a 5)"></select>
+    <span id="edLibMeta"></span>
+    <span class="sp"></span>
+    <div class="elb-act">
+      <button id="bLibSave" class="pri" title="Gravar alterações neste nível da biblioteca">Salvar na Biblioteca</button>
+      <button id="bLibReset" title="Restaurar apenas este nível para o Original de Fábrica">Restaurar Original</button>
+      <button id="bLibBack" title="Voltar para a aba Programações Padrão">← Voltar à Biblioteca</button>
+    </div>
+  </div>
+  <div id="tb">
+    <span id="runBox"><button id="bTest" class="runbtn go testgo" title="Inicia ou pausa a simulação (mesmo botão da Arena), sem reiniciar a partida">▶ Iniciar</button><small id="edRunTxt">Não iniciada</small></span>
+    <span id="edWho" class="who" title="Programa em edição"></span>
+    <select id="selTeam"><option value="player">Jogador (azul)</option><option value="enemy">Adversário (vermelho)</option></select>
+    <select id="selProg"></select>
+    <label id="lblForce" class="chip" style="display:none;cursor:pointer"><input type="checkbox" id="chkForce" style="vertical-align:middle"> <span id="lblForceTx"></span></label>
+    <button id="bPal" class="navtog" data-ico="blocks" title="Biblioteca de blocos">Blocos</button><button id="bProbT" class="navtog" data-ico="alert" title="Problemas do programa">Problemas</button><button id="bProps" data-ico="sliders" title="Propriedades do bloco selecionado" disabled>Propriedades</button>
+    <span class="tbg"><button id="bUndo" data-ico="undo" title="Desfazer (Ctrl+Z)"></button><button id="bRedo" data-ico="redo" title="Refazer (Ctrl+Y)"></button></span>
+    <span class="tbg zoomg"><button id="bZm" data-ico="minus" title="Reduzir zoom"></button><button id="bZp" data-ico="plus" title="Ampliar zoom"></button><button id="bFit" data-ico="fit" title="Ajustar o fluxograma à tela">Ajustar</button><button id="bStart" data-ico="locate" title="Ir ao bloco Início">Início</button></span>
+    <button id="bCopyFlow" data-ico="copy" title="Copiar fluxo de outra classe: substitui o fluxograma atual por uma cópia do fluxo de outro robô (ou outro programa da torre)">Copiar fluxo de outra classe</button><button id="bOrg" data-ico="flow" title="Organizar fluxograma: reorganiza os blocos em árvore a partir do Início, sem sobreposição (não altera a lógica)">Organizar</button><button id="bNew" data-ico="trash" title="Limpar fluxograma: exclui todo o fluxograma deste robô ou torre (fica só o bloco Início)">Limpar</button><button id="bDef" data-ico="repeat" title="Restaurar padrão">Restaurar padrão</button><button id="bLibLoad" data-ico="book" title="Aplicar uma programação da Biblioteca de IAs (níveis 1 a 5) como cópia independente">Biblioteca…</button>
+    <span class="sp"></span><span id="follow" class="chip" style="display:none"></span><label id="lblFollow" class="chip" style="display:none;cursor:pointer" title="Centraliza a vista no bloco em execução (arrastar ou usar o zoom desliga)"><input type="checkbox" id="chkFollow" style="vertical-align:middle"> Seguir</label>
+    <button id="bVal" data-ico="check" title="Validar o programa">Validar</button>
+    <button id="bUpdAll" data-ico="flow" title="Aplica a versão mais recente dos programas a todos os robôs aliados em campo (o Inspetor atualiza um robô por vez)">Atualizar robôs</button>
+    <button id="bSave" data-ico="save" title="Salvar programas em arquivo">Salvar</button><button id="bLoad" data-ico="folder" title="Carregar programas de arquivo">Carregar</button><input type="file" id="file" accept=".json" style="display:none">
+  </div>
+  <div id="edBody">
+    <div id="pal"></div>
+    <div id="ws"><div id="world"><svg id="wires"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7d8bb8"/></marker><marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4cd37b"/></marker><marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5a623"/></marker></defs><g id="wg"></g><path id="tmp" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" style="display:none"/></svg><div id="nodes"></div></div><div id="rub"></div><div id="zfab"><button id="zfP" data-ico="plus" title="Ampliar"></button><button id="zfM" data-ico="minus" title="Reduzir"></button><button id="zfF" data-ico="fit" title="Ajustar à tela"></button><button id="zfS" data-ico="locate" title="Ir ao Início"></button></div></div>
+    <div id="edSide"><div id="props"></div><div id="prob"></div></div>
+  </div>
+</section>
+</main>
+<div id="toast"></div>
+
+<!-- Scripts do jogo (a ordem importa: dados -> pacotes de content/ -> núcleo -> integração -> interface -> início) -->
+<script src="js/core/save-version.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/data/config.js"></script>
+<script src="js/data/robots.js"></script>
+<script src="js/data/equipment.js"></script>
+<script src="js/core/dist-bands.js"></script>
+<script src="content/manifest.js"></script>
+<script src="js/content/schema.js"></script>
+<script src="js/content/packs.js"></script>
+<script src="js/content/registry.js"></script>
+<script src="js/content/free-ai.js"></script>
+<script src="js/content/rules.js"></script>
+<script src="js/content/scenery.js"></script>
+<script src="js/content/ui-targets.js"></script>
+<script src="js/content/arena-shape.js"></script>
+<script src="js/content/led.js"></script>
+<script src="js/content/map.js"></script>
+<script src="js/content/campaign.js"></script>
+<script src="js/content/levels.js"></script>
+<script src="js/content/modes.js"></script>
+<script src="js/content/progress.js"></script>
+<script src="js/content/campaign-progress.js"></script>
+<script src="js/content/loader.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/core/blocks.js"></script>
+<script src="js/core/stops.js"></script>
+<script src="js/ui/auto-layout.js"></script>
+<script src="js/ui/mini-flow.js"></script>
+<script src="js/ui/copy-flow.js"></script>
+<script src="js/programs/model.js"></script>
+<script src="js/programs/validator.js"></script>
+<script src="js/programs/storage.js"></script>
+<script src="js/programs/ai-library.js"></script>
+<script src="js/core/world.js"></script>
+<script src="js/core/navigation.js"></script>
+<script src="js/core/perception.js"></script>
+<script src="js/core/conditions.js"></script>
+<script src="js/core/combat.js"></script>
+<script src="js/core/marks.js"></script>
+<script src="js/core/props.js"></script>
+<script src="js/core/economy.js"></script>
+<script src="js/core/actions.js"></script>
+<script src="js/core/interpreter.js"></script>
+<script src="js/core/campaign-runtime.js"></script>
+<script src="js/core/simulation.js"></script>
+<script src="js/integration/dev-host.js"></script>
+<script src="js/ui/ui-base.js"></script>
+<script src="js/ui/msg-pos.js"></script>
+<script src="js/ui/camera.js"></script>
+<script src="js/ui/arena-ui.js"></script>
+<script src="js/ui/campaign-panel.js"></script>
+<script src="js/visual/weapons.js"></script>
+<script src="js/visual/robots.js"></script>
+<script src="js/visual/hands.js"></script>
+<script src="js/visual/render-units.js"></script>
+<script src="js/visual/unit-areas.js"></script>
+<script src="js/visual/spawnpoints.js"></script>
+<script src="js/visual/projectiles.js"></script>
+<script src="js/visual/swordfx.js"></script>
+<script src="js/visual/trails.js"></script>
+<script src="js/visual/towers.js"></script>
+<script src="js/visual/scenery.js"></script>
+<script src="js/visual/leds.js"></script>
+<script src="js/visual/arena-floor.js"></script>
+<script src="js/visual/obstacles.js"></script>
+<script src="js/visual/render-arena.js"></script>
+<script src="js/ui/level-menu.js"></script>
+<script src="js/ui/home.js"></script>
+<script src="js/ui/loop.js"></script>
+<script src="js/ui/multi-select.js"></script>
+<script src="js/ui/node-actions.js"></script>
+<script src="js/ui/block-help.js"></script>
+<script src="js/ui/free-spot.js"></script>
+<script src="js/ui/editor-view.js"></script>
+<script src="js/ui/editor-props.js"></script>
+<script src="js/ui/stops-ui.js"></script>
+<script src="js/ui/editor-input.js"></script>
+<script src="js/ui/ui-marks.js"></script>
+<script src="js/ui/save-version-ui.js"></script>
+<script src="js/main.js"></script>
+
+<!-- DEVMODE:INICIO — para remover o Modo Desenvolvedor apague este bloco e a pasta devmode/ (veja devmode/SEPARACAO-PUBLICA.md) -->
+<script src="devmode/devmode.js"></script>
+<script src="devmode/panel-specs.js"></script>
+<script src="devmode/panel-rules.js"></script>
+<script src="devmode/panel-map.js"></script>
+<script src="devmode/panel-shape.js"></script>
+<script src="devmode/panel-led.js"></script>
+<script src="devmode/map-chrome.js"></script>
+<script src="devmode/panel-levels.js"></script>
+<script src="devmode/panel-ailib.js"></script>
+<script src="devmode/panel-campaign.js"></script>
+<script src="devmode/panel-modes.js"></script>
+<script src="devmode/content-io.js"></script>
+<script src="devmode/folder-sync.js"></script>
+<script src="devmode/panel-content.js"></script>
+<script src="devmode/panel-tools.js"></script>
+<!-- DEVMODE:FIM -->
+</body>
+</html>

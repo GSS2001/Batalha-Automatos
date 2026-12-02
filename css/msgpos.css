@@ -1,0 +1,15 @@
+/* Seletor de posição das mensagens (botão do cabeçalho + grade 3x3). O posicionamento das mensagens em si é feito por js/ui/msg-pos.js. */
+.hbtn{padding:6px 12px}.hbtn.on{border-color:var(--blue);background:#243a66}
+@media (max-width:560px){.hbtn .bl{display:none}.hbtn{padding:6px 10px}}
+#msgPosPop{position:fixed;top:48px;right:8px;z-index:9100;width:236px;padding:10px 12px;background:var(--p);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 26px #000b}
+#msgPosPop[hidden]{display:none}
+#msgPosPop .mp-h{font-weight:700;margin-bottom:8px}
+#msgPosPop .mp-g{display:grid;grid-template-columns:58px repeat(3,1fr);gap:5px;align-items:center}
+#msgPosPop .mp-c,#msgPosPop .mp-r{font-size:10.5px;color:var(--mu);text-align:center}
+#msgPosPop .mp-r{text-align:left}
+#msgPosPop .mp-g button{height:34px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:7px}
+#msgPosPop .mp-g button i{display:block;width:14px;height:8px;border-radius:2px;background:#4a5578}
+#msgPosPop .mp-g button.on{border-color:var(--blue);background:#243a66}
+#msgPosPop .mp-g button.on i{background:var(--blue)}
+#msgPosPop .mp-cur{margin:8px 0 4px;text-align:center;font-weight:600;color:var(--blue)}
+#msgPosPop small{display:block;color:var(--mu);line-height:1.3}

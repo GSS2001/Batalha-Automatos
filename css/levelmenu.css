@@ -1,0 +1,11 @@
+/* TELA DE NÍVEIS (jogador) */
+#lvmenu{flex-direction:column;overflow:auto;padding:10px 14px;gap:10px}
+#lvmHead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#lvmHead h2{margin:0}#lvmInfo{color:var(--mu);flex:1}.lvmBtns{display:flex;gap:8px}
+#lvmGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lvm{position:relative;background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.lvm .n{position:absolute;top:10px;right:12px;font-size:26px;font-weight:700;opacity:.25}.lvm h3{margin:0;padding-right:34px}.lvm .stars{color:#f2c94c;letter-spacing:2px}.lvm p{margin:0;color:var(--mu);font-size:13px;min-height:18px}.lvm small{color:var(--mu)}
+.lvm .stt{font-size:12.5px}.lvm.completed{border-color:#2f8f5b}.lvm.completed .stt{color:#4cd37b}.lvm.locked{opacity:.55}.lvm.cur{border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6}.lvm.cur .stt{color:#8ab4ff;font-weight:600}.lvm button{margin-top:4px}
+@media (max-width:700px){#lvmenu{padding:10px}#lvmGrid{grid-template-columns:1fr}.lvmBtns{flex-wrap:wrap}}
+/* estrelas de pontuação do nível (distintas da dificuldade): só em níveis com o recurso ativado */
+.lvm .score{font-size:15px;letter-spacing:2px;white-space:nowrap}.lvm .score small{margin-right:6px}.lvm .score small{letter-spacing:0;font-size:11px}.lvm .score .on{color:#ffc83d;font-weight:400}.lvm .score .off{color:#4a5578;font-weight:400}
+.lvm .dif{color:var(--mu);font-size:12px}

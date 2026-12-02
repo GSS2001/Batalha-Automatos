@@ -1,0 +1,34 @@
+/* Realce de elementos da interface (tutoriais). A camada nunca captura ponteiro: pointer-events:none em tudo. */
+#uiMarks{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden}
+#uiMarks *{pointer-events:none}
+.um-ring{position:absolute;box-sizing:border-box;border-radius:9px;border:3px solid #ffd23f;box-shadow:0 0 0 2px #0009,0 0 14px 3px #ffd23faa}
+.um-s-pulse{animation:umPulse 1s ease-in-out infinite}
+.um-s-glow,.um-s-arrow{animation:umGlow 1.8s ease-in-out infinite}
+.um-ar{display:none}
+.um-s-arrow .um-ar{display:block;position:absolute;left:50%;top:-32px;width:0;height:0;margin-left:-9px;border:9px solid transparent;border-top:15px solid #ffd23f;border-bottom:0;animation:umBob .7s ease-in-out infinite;filter:drop-shadow(0 0 3px #000a)}
+.um-s-arrow.flip .um-ar{top:auto;bottom:-32px;border-top:0;border-bottom:15px solid #ffd23f}
+.um-tip{position:absolute;left:50%;transform:translateX(-50%);top:100%;margin-top:10px;width:max-content;max-width:240px;padding:6px 10px;border-radius:7px;background:#ffd23f;color:#1a1a1a;font:600 12.5px/1.3 system-ui,sans-serif;box-shadow:0 2px 10px #000a;text-align:center}
+.um-ring.up .um-tip{top:auto;bottom:100%;margin:0 0 10px}
+.um-ring.tl .um-tip{left:0;transform:none}.um-ring.tr .um-tip{left:auto;right:0;transform:none}
+@keyframes umPulse{0%,100%{opacity:1;box-shadow:0 0 0 2px #0009,0 0 18px 5px #ffd23fcc}50%{opacity:.25;box-shadow:0 0 0 2px #0004,0 0 4px 1px #ffd23f55}}
+@keyframes umGlow{0%,100%{box-shadow:0 0 0 2px #0009,0 0 8px 2px #ffd23f88}50%{box-shadow:0 0 0 2px #0009,0 0 22px 7px #ffd23fdd}}
+@keyframes umBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.um-s-pulse,.um-s-glow,.um-s-arrow,.um-s-arrow .um-ar{animation:none}}
+
+/* Janela de mensagem (pop-up): posição definida por js/ui/msg-pos.js (padrão: superior-central); botão Próximo fora da caixa, logo abaixo, no canto direito. Se cobrir um destaque, troca de linha. Só o botão recebe cliques. */
+#campMsg{position:fixed;left:0;top:0;z-index:8900;width:max-content;max-width:min(480px,calc(100vw - 24px));box-sizing:border-box;pointer-events:none}
+#campMsg.dragHide{display:none!important}
+#campMsg .cm-box{box-sizing:border-box;padding:12px 16px;text-align:center;background:#10162af5;color:var(--tx,#e8ecff);border:2px solid var(--blue,#4aa3ff);border-radius:12px;box-shadow:0 6px 24px #000b}
+#campMsg.ok .cm-box{border-color:#2f8f57}#campMsg.warn .cm-box{border-color:#c9a227}#campMsg.hint .cm-box{border-color:#ffd23f}
+#campMsg.warning .cm-box{border-color:#ff4d5e;background:#2a0f14f5}#campMsg.warning .cm-k{color:#ff6b78}
+#campMsg.min{display:none!important}
+#campMsg .cm-box{position:relative}#campMsg .cm-min{position:absolute;top:4px;right:6px;width:22px;height:22px;padding:0;line-height:1;font-size:16px;font-weight:700;cursor:pointer;pointer-events:auto;background:transparent;color:inherit;border:1px solid #fff4;border-radius:6px}
+#campMsgIco{position:fixed;right:16px;bottom:72px;z-index:8900;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 3px 12px #000a;animation:cmIco 1.6s ease-in-out infinite}
+#campMsgIco::after{content:'';position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff4d5e;border:2px solid #10162a}
+@keyframes cmIco{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#campMsgIco{animation:none}}
+#campMsg .cm-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffd23f;margin-bottom:4px}
+#campMsg .cm-t{font-size:17px;font-weight:700;line-height:1.25;margin-bottom:5px}
+#campMsg .cm-b{font-size:14px;line-height:1.45;white-space:pre-line}
+#campMsg .cm-f{display:flex;justify-content:flex-end;margin-top:10px;pointer-events:auto}
+#campMsg .cm-f button{padding:6px 18px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px #000a}

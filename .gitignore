@@ -1,0 +1,37 @@
+# --- Modo Desenvolvedor e ferramentas internas (não publicar no repositório público) ---
+devmode/
+editors/
+tools/
+iniciar-servidor.bat
+iniciar-servidor.sh
+ARQUITETURA.md
+
+# --- Backups e arquivos gerados localmente pelo conteúdo ---
+content/_backup/
+
+# --- Credenciais, variáveis de ambiente e segredos ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*.json
+service-account*.json
+
+# --- Dependências e pacotes ---
+node_modules/
+*.zip
+
+# --- Ambiente, editores de código, logs e arquivos temporários ---
+.aistudio/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+*.bak
+*.tmp-*

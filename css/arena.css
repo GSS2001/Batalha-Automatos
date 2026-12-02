@@ -1,0 +1,52 @@
+/* ARENA: HUD, canvas, painel lateral, log */
+/* ARENA */
+#arena{gap:10px;padding:10px}
+#arenaMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+#hud{display:flex;gap:8px;align-items:stretch}
+.tcard{flex:1;background:var(--p);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+.tcard.blue{border-left:4px solid var(--blue)}.tcard.red{border-right:4px solid var(--red);text-align:right}
+.bar{height:9px;background:#0a0e18;border-radius:5px;overflow:hidden;margin:3px 0}
+.bar i{display:block;height:100%;background:#4cd37b;width:100%}
+.mid{width:150px;text-align:center;background:var(--p);border:1px solid var(--bd);border-radius:8px;padding:6px}
+.mid b{font-size:18px;display:block}
+#cvwrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#080b14;border:1px solid var(--bd);border-radius:8px}
+canvas{max-width:100%;max-height:100%;aspect-ratio:2/1;width:100%;display:block;cursor:crosshair}
+#over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#000a;gap:10px;font-size:26px;font-weight:700}
+#alerts{color:#ffb4bb;font-size:12px;min-height:0}
+#alerts div{background:#3a1a22;border:1px solid #7a2c3a;border-radius:5px;padding:3px 8px;margin-bottom:3px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#side{width:300px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.box{background:var(--p);border:1px solid var(--bd);border-radius:8px;padding:6px 8px}
+.box h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;color:var(--mu);letter-spacing:.6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 8px}.kv span:nth-child(odd){color:var(--mu)}
+.spd.on{background:var(--blue);color:#000;font-weight:700}.pc{display:flex;align-items:center;gap:8px;padding:6px;margin:4px 0;border:1px solid var(--bd);border-radius:6px;background:var(--p2)}.pc.off .pv{opacity:.35}.pc .pv{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}.pc .nm{flex:1;font-size:12px}.pc button{min-width:78px}
+#log{max-height:190px;overflow:auto;font-size:11.5px;font-family:ui-monospace,Consolas,monospace}
+#log div{padding:1px 0;border-bottom:1px solid #ffffff08}.l-err{color:#ff8a96}.l-warn{color:#f2c94c}.l-sys{color:var(--blue)}.l-p{color:#8fc7ff}.l-e{color:#ff9aa5}
+
+/* ===== Arena: HUD em grade (aliada | cronômetro+controle | inimiga), contadores por ícone, responsivo ===== */
+#hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,auto) minmax(0,1fr);gap:8px}
+.mid{width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 12px;border-radius:10px}
+.mid b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.mid #lvname{font-weight:600;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mid #state{color:var(--mu);font-size:12px;max-width:240px;text-align:center}
+.tcard{border-radius:10px;min-width:0}
+.cnts{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px}.tcard.red .cnts{justify-content:flex-end}
+.cn{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:12px;background:var(--p2);border:1px solid var(--bd);white-space:nowrap}
+.cn i{font-style:normal;font-size:14px;line-height:1}.cn b{font-size:12.5px;font-variant-numeric:tabular-nums}.cn.z{opacity:.45}
+.ctl{gap:8px}
+#spds{display:inline-flex}#spds .spd{border-radius:0;margin-left:-1px;padding:4px 8px}#spds .spd:first-child{border-radius:5px 0 0 5px;margin-left:0}#spds .spd:last-child{border-radius:0 5px 5px 0}
+.box{border-radius:10px}
+#over{backdrop-filter:blur(2px);text-align:center;padding:10px}
+@media (max-width:1100px){#side{width:250px}}
+@media (max-width:900px){
+  #arena{flex-direction:column;overflow:auto;padding:8px}
+  #arenaMain{flex:none}
+  #cvwrap{flex:none;min-height:0}
+  #side{width:auto;display:none;overflow:visible;flex:none}
+  #arena.sideopen #side{display:flex}
+  .navtog{display:inline-block}
+}
+@media (max-width:700px){
+  #hud{grid-template-columns:1fr 1fr}
+  .mid{grid-column:1/-1;order:-1}
+}
