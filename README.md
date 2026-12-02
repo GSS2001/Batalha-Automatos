@@ -14,7 +14,7 @@ Em vez de controlar unidades manualmente durante a luta, o jogador atua como est
 
 <img width="1296" height="694" alt="Captura de tela 2 de Batalha de Autômatos" src="https://github.com/user-attachments/assets/b38f6076-af20-4634-9400-f42904d78487" />
 
-<img width="1317" height="694" alt="Captura de tela 3 de Batalha de Autômatos" src="https://github.com/user-attachments/assets/289956a4-945e-4ab6-be2d-f8a705c07254" />
+<img width="1317" height="694" alt="Captura de tela 3 de Batalha de Autômatos" src="https://github.com/user-attachments/assets/289956a4-945e-47b0-a9be-34051e40a107" />
 
 ---
 
